@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JN-25 Decoded - Cryptanalyst Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans">
+    <div class="container mx-auto p-6 max-w-6xl">
+        <header class="text-center mb-10">
+            <h1 class="text-5xl font-extrabold text-blue-400 mb-4">JN-25 Decoded - Cryptanalyst Edition</h1>
+            <p class="text-lg text-gray-400">Advanced tools and insights for breaking the Japanese Naval Code</p>
+        </header>
+
+        <!-- Historical Context -->
+        <section class="bg-gray-800 p-6 rounded-lg shadow-xl mb-8">
+            <h2 class="text-3xl font-semibold text-blue-300 mb-4">Historical Context</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-xl font-medium text-blue-200 mb-2">The JN-25 System</h3>
+                    <p>Introduced in 1939, JN-25 was the Japanese Imperial Navy’s primary encryption system during WWII. It combined a 30,000+ entry codebook with daily-changing additive tables, making it a formidable challenge. Messages encoded critical operations, including the Pearl Harbor attack on December 7, 1941.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-medium text-blue-200 mb-2">The Cryptanalytic Breakthrough</h3>
+                    <p>Led by <strong>Joseph Rochefort</strong> at Station HYPO in Pearl Harbor, U.S. cryptanalysts cracked JN-25 by 1942. Using the <strong>MAGIC</strong> program and IBM punch-card machines, they deciphered ‘AF’ as Midway via a clever ruse about a water shortage, enabling the decisive June 4-7, 1942, battle that sank four Japanese carriers.</p>
+                </div>
+            </div>
+            <div class="mt-4">
+                <p class="text-gray-300 italic">Key Moment: Rochefort’s team worked tirelessly, often 72-hour shifts, in a basement with no ventilation, decoding under immense pressure.</p>
+            </div>
+        </section>
+
+        <!-- Japanese Morse & RIP 5 -->
+        <section class="bg-gray-800 p-6 rounded-lg shadow-xl mb-8">
+            <h2 class="text-3xl font-semibold text-blue-300 mb-4">Japanese Morse Code & RIP 5 Underwood</h2>
+            <p>JN-25 messages were transmitted using <strong>Wabun</strong>, a katakana-based Morse code, intercepted by Allies with the <strong>RIP 5 Underwood Code Machine</strong>—a modified typewriter that punched codes onto paper tape for analysis.</p>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <img src="japanese-morse-table.jpg" alt="Japanese Morse Code Table" class="w-full max-w-md rounded-lg shadow-md">
+                    <p class="text-sm text-gray-400 mt-2">Replace 'japanese-morse-table.jpg' with the actual image path or a public domain source.</p>
+                </div>
+                <div id="morse-interactive" class="bg-gray-700 p-4 rounded-lg">
+                    <h3 class="text-xl font-medium text-blue-200 mb-2">Interactive Morse Decoder</h3>
+                    <input type="text" id="morse-input" placeholder="Enter Morse (e.g., -- .- / ..-)" class="w-full p-2 bg-gray-600 border border-gray-500 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2">
+                    <button onclick="decodeMorse()" class="my-btn-primary px-4 py-2 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500">Decode</button>
+                    <p id="morse-output" class="mt-2 text-lg"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Codebook & Tools -->
+        <section class="bg-gray-800 p-6 rounded-lg shadow-xl mb-8">
+            <h2 class="text-3xl font-semibold text-blue-300 mb-4">Codebook & Cryptanalysis Tools</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Codebook -->
+                <div>
+                    <h3 class="text-xl font-medium text-blue-200 mb-2">JN-25 Codebook (Partial)</h3>
+                    <p>Sample of 30,000+ entries (real system used dynamic additives):</p>
+                    <ul id="codebook-list" class="grid grid-cols-2 gap-4 mt-4"></ul>
+                </div>
+                <!-- Encoder/Decoder Tool -->
+                <div>
+                    <h3 class="text-xl font-medium text-blue-200 mb-2">Encode/Decode Tool</h3>
+                    <textarea id="inputMessage" placeholder="Enter text (e.g., 'enemy fleet midway') or code (e.g., '35791 91357 23456')" class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2" rows="4"></textarea>
+                    <div class="flex gap-4 mb-2">
+                        <button onclick="encodeMessage()" class="my-btn-primary px-4 py-2 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500">Encode</button>
+                        <button onclick="decodeMessage()" class="my-btn-primary px-4 py-2 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500">Decode</button>
+                    </div>
+                    <label class="flex items-center mb-2">
+                        <input type="checkbox" id="custom-additive" class="mr-2" onchange="toggleAdditive()">
+                        <span class="text-sm">Use Custom Additive</span>
+                    </label>
+                    <input type="text" id="additive-input" placeholder="Enter 5-digit additive (e.g., 67890)" class="w-full p-2 bg-gray-600 border border-gray-500 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2" disabled>
+                    <button onclick="analyzeFrequency()" class="my-btn-primary px-4 py-2 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500">Analyze Frequency</button>
+                    <p id="output" class="mt-4 text-lg"></p>
+                    <p id="frequency-output" class="mt-2 text-sm text-gray-400 hidden"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real Examples -->
+        <section class="bg-gray-800 p-6 rounded-lg shadow-xl mb-8">
+            <h2 class="text-3xl font-semibold text-blue-300 mb-4">Real-World Examples</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="text-xl font-medium text-blue-200">U.S. Navy Log</h3>
+                    <p>United States Navy: 24396 | Battleship(s): 31143 | Ten: 74412<br>→ <strong>24396 31143 74412</strong> = "United States Navy Battleship(s) Ten"</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-medium text-blue-200">Midway Operation</h3>
+                    <p>"Enemy fleet midway" (historical 'AF' context) might encode as <strong>35791 91357 23456</strong> with additive 67890.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visuals & Resources -->
+        <section class="bg-gray-800 p-6 rounded-lg shadow-xl mb-8 text-center">
+            <h2 class="text-3xl font-semibold text-blue-300 mb-4">Visuals & Resources</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <img src="midway-map.jpg" alt="Midway Battle Map" class="w-full max-w-md rounded-lg shadow-md">
+                    <p class="text-sm text-gray-400 mt-2">Replace 'midway-map.jpg' with a public domain Midway map (e.g., Wikimedia Commons).</p>
+                </div>
+                <div>
+                    <img src="rip5-machine.jpg" alt="RIP 5 Underwood Machine" class="w-full max-w-md rounded-lg shadow-md">
+                    <p class="text-sm text-gray-400 mt-2">Replace 'rip5-machine.jpg' with a public domain RIP 5 image.</p>
+                </div>
+            </div>
+            <p class="mt-4 text-gray-400">Download full codebook: <a href="#" class="text-blue-400 hover:underline">JN-25_Codebook.pdf</a> (placeholder).</p>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
