@@ -1,0 +1,21 @@
+{
+  "name": "jn25-decoded",
+  "version": "2.0.0",
+  "description": "An interactive workbench for JN-25, the Imperial Japanese Navy's WWII code: encipher, test guesses with the rule of three, and break messages in depth.",
+  "type": "module",
+  "bin": {
+    "jn25": "bin/jn25.js"
+  },
+  "exports": "./src/core/index.js",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "jn25": "node bin/jn25.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["cryptography", "cryptanalysis", "jn-25", "wwii", "midway", "codebreaking", "morse", "wabun"],
+  "author": "Diego Aybar",
+  "repository": "github:diegoaybar/JN-25-Decoded"
+}
